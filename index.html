@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retirada de Cestas Basicas - Paroquia Santa Francisca Xavier Cabrini</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1>Cestas Basicas - Campos Eliseos</h1>
+      <p class="app-subtitle">Paroquia Santa Francisca Xavier Cabrini (ODS 2)</p>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Navegacao das telas do MVP">
+      <button
+        id="tab-t1"
+        type="button"
+        class="nav-tab"
+        aria-pressed="true"
+        onclick="showScreen(1)"
+      >
+        1. Saldo
+      </button>
+      <button
+        id="tab-t2"
+        type="button"
+        class="nav-tab"
+        aria-pressed="false"
+        onclick="showScreen(2)"
+      >
+        2. Senha
+      </button>
+      <button
+        id="tab-t3"
+        type="button"
+        class="nav-tab"
+        aria-pressed="false"
+        onclick="showScreen(3)"
+      >
+        3. Comprovante
+      </button>
+    </nav>
+
+    <section id="screen-1" class="screen active" aria-labelledby="tab-t1">
+      <div class="card">
+        <h2>Disponibilidade do Lote</h2>
+        <p><strong>Lote:</strong> <span id="lote-atual">2026 12</span></p>
+        <p><strong>Cestas:</strong> <span id="saldo-cestas">50 de 50 disponiveis</span></p>
+        <button type="button" class="btn-primary" onclick="showScreen(2)">
+          Solicitar senha de retirada
+        </button>
+      </div>
+    </section>
+
+    <section id="screen-2" class="screen" aria-labelledby="tab-t2">
+      <div class="card">
+        <h2>Emitir Senha</h2>
+        <form id="form-senha">
+          <div class="field">
+            <label for="codigo-morador">Codigo do morador</label>
+            <input
+              id="codigo-morador"
+              name="codigoMorador"
+              type="text"
+              placeholder="Ex: MOR 014"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="codigo-senha">Codigo da senha</label>
+            <input
+              id="codigo-senha"
+              name="codigoSenha"
+              type="text"
+              placeholder="Ex: SEN 108"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-primary">
+            Confirmar senha
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section id="screen-3" class="screen" aria-labelledby="tab-t3">
+      <div class="card">
+        <h2>Comprovante e Acessibilidade</h2>
+        <p id="comprovante-resumo">Nenhuma senha emitida neste lote ainda.</p>
+      </div>
+      <div id="alerta-acessibilidade" class="alert-box" role="status" aria-live="polite">
+        Aviso de acessibilidade: confirmacao exibida com texto claro e alto contraste.
+      </div>
+    </section>
+  </main>
+
+  <script src="src/mvp-logic.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
